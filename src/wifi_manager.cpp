@@ -1,7 +1,7 @@
-#include "wifi_manager.hpp"
-#include <WiFi.h>
+#include <WiFi.h>    
 #include <ESPAsyncWebServer.h>
 #include <Preferences.h>
+
 #include "States.hpp"
 
 // Variáveis externas (definidas em outro módulo ou no .ino)
@@ -62,4 +62,5 @@ void handleAccessPoint() {
 
   server.begin();
 }
+
 

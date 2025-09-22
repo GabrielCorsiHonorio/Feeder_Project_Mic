@@ -2,3 +2,5 @@
 
 
 void handleStandBy();
+
+extern bool isTestMode;

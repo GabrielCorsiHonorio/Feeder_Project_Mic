@@ -10,5 +10,9 @@ void handleFeeder() {
   digitalWrite(PIN_MOTOR, HIGH);
   delay(1000);
   digitalWrite(PIN_MOTOR, LOW);
-  CurrentState = LEVEL_GAUGE;
+
+  if (!isTestMode){
+    CurrentState = LEVEL_GAUGE;
+  }
+  
 }

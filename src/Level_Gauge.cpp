@@ -14,5 +14,8 @@ void handleLevelGauge() {
   float distance = (duration * 0.0343) / 2;
   Serial.printf("Nível: %.2f cm\n", distance);
 
-  CurrentState = DEEP_SLEEP;
+  if (!isTestMode){
+    CurrentState = DEEP_SLEEP;
+  }
+  
 }
