@@ -1,0 +1,27 @@
+#include "Arduino.h"
+#include "Stand_By.hpp"
+#include "States.hpp"
+#include <Arduino_JSON.h>
+#include "Request.hpp"
+#include <Preferences.h>
+
+extern String feederID;
+extern Preferences prefs;
+
+extern const char* serverToolsGetTime;
+
+
+void handleStandBy() {
+  String url = String(serverToolsGetTime) + "&id=" + feederID;
+  String response = httpGETRequest(url.c_str());
+  JSONVar data = JSON.parse(response);
+
+  if (JSON.typeof(data) != "undefined") {
+    String currentTime = (const char*)data["time"];
+    prefs.begin("feeder", false);
+    prefs.putString("time", currentTime);
+    prefs.end();
+    Serial.println("Horário atualizado salvo na NVS: " + currentTime);
+  }
+  CurrentState = FEEDER;
+}
