@@ -1,6 +1,6 @@
 #include "Request.hpp"
 
-const char* serverToolsGetTime = "https://feeder-pet.vercel.app/api/hub?time=time";
+const char* serverToolsGetTime = "https://feeder-pet.vercel.app/api/hub?action=time";
 
 String httpGETRequest(const char* serverName) {
   HTTPClient http;

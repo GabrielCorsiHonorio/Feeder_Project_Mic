@@ -15,6 +15,12 @@ void handleStandBy() {
   String response = httpGETRequest(url.c_str());
   JSONVar data = JSON.parse(response);
 
+  if (response.length() == 0) {
+    Serial.println("Erro: resposta do servidor vazia.");
+    return;
+}
+
+
   if (JSON.typeof(data) != "undefined") {
     String currentTime = (const char*)data["time"];
     prefs.begin("feeder", false);
