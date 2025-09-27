@@ -1,9 +1,9 @@
-#include <Arduino.h>
-#include "Feed.hpp"
 
-
+#include "States/Feed.hpp"
 #include "States.hpp"
-#include "PinIO.hpp"
+#include "Functions/PinIO.hpp"
+
+#include <Arduino.h>
 
 
 void handleFeeder() {
@@ -12,7 +12,7 @@ void handleFeeder() {
   digitalWrite(PIN_MOTOR, LOW);
 
   if (!isTestMode){
-    CurrentState = LEVEL_GAUGE;
+    handleEvent(Event::FEED_DONE_11);
   }
   
 }

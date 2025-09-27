@@ -1,6 +1,6 @@
-#include "Arduino.h"
-#include "Deep_Sleep.hpp"
+#include "States/Deep_Sleep.hpp"
 
+#include "Arduino.h"
 
 void handleDeepSleep() {
   Serial.println("Entrando em deep sleep por 2 minutos...");

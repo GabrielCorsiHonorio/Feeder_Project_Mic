@@ -1,7 +1,8 @@
-#include "Arduino.h"
-#include "Level_Gauge.hpp"
+#include "States/Level_Gauge.hpp"
 #include "States.hpp"
-#include "PinIO.hpp"
+#include "Functions/PinIO.hpp"
+
+#include "Arduino.h"
 
 void handleLevelGauge() {
   digitalWrite(PIN_TRIG, LOW);
@@ -14,8 +15,4 @@ void handleLevelGauge() {
   float distance = (duration * 0.0343) / 2;
   Serial.printf("Nível: %.2f cm\n", distance);
 
-  if (!isTestMode){
-    CurrentState = DEEP_SLEEP;
-  }
-  
 }
